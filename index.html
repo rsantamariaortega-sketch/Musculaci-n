@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Plan Musculación Rodolfo</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Musculación">
+  <meta name="application-name" content="Musculación">
+  <meta name="theme-color" content="#111827">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --brand:#111827; --accent:#10b981; --accent2:#2563eb; --danger:#ef4444; --warn:#f59e0b;
+      --shadow:0 10px 25px rgba(17,24,39,.08); --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.45}
+    a{color:inherit}
+    .app{max-width:1220px;margin:0 auto;padding:16px 14px 90px}
+    .hero{background:linear-gradient(135deg,#111827,#0f766e);color:#fff;border-radius:24px;padding:22px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.09)}
+    .hero h1{margin:0;font-size:26px;letter-spacing:-.03em}.hero p{margin:6px 0 0;color:#d1fae5}.hero small{color:#d1d5db}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:#d1d5db}
+    .tabs{position:sticky;top:0;z-index:8;background:rgba(246,247,251,.92);backdrop-filter:blur(8px);padding:12px 0 10px;display:flex;gap:8px;overflow:auto}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 13px;white-space:nowrap;font-weight:700;cursor:pointer}.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    section{display:none}.section-active{display:block}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}.card h2,.card h3{margin:0 0 10px;letter-spacing:-.02em}.card h2{font-size:20px}.card h3{font-size:17px}.muted{color:var(--muted)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:10px 12px;background:var(--brand);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.green{background:var(--accent)}.btn.blue{background:var(--accent2)}.btn.danger{background:var(--danger)}
+    select,input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);font:inherit}.field{margin:10px 0}.field label{font-size:13px;font-weight:800;display:block;margin-bottom:5px}.pill{display:inline-block;border-radius:999px;padding:5px 9px;background:#ecfdf5;color:#065f46;font-weight:800;font-size:12px}.pill.blue{background:#eff6ff;color:#1d4ed8}.pill.warn{background:#fffbeb;color:#92400e}.pill.dark{background:#111827;color:#fff}
+    table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{color:#374151;background:#f9fafb;font-size:12px;text-transform:uppercase;letter-spacing:.03em}.scroll{overflow:auto}.meal{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}.meal-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.meal h4{margin:0 0 5px}.macro{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.macro span{background:#f3f4f6;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}.checkrow input{width:auto;margin-top:4px}.checkrow label{flex:1}.progressbar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progressbar div{height:100%;background:var(--accent);width:0%}.day-badge{font-size:34px;font-weight:900;letter-spacing:-.04em}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.daycard{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;cursor:pointer}.daycard.done{border-color:#10b981;background:#ecfdf5}.daycard .n{font-weight:900}.daycard .m{font-size:12px;color:var(--muted)}
+    .exercise{display:grid;grid-template-columns:1.2fr .45fr .45fr .45fr .55fr .55fr;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff}.exercise b{font-size:14px}.exercise span{font-size:12px;color:var(--muted)}.small{font-size:12px}.notice{border-left:4px solid var(--accent);background:#ecfdf5;padding:12px;border-radius:12px;color:#064e3b}.warning{border-left:4px solid var(--warn);background:#fffbeb;padding:12px;border-radius:12px;color:#78350f}.dangerbox{border-left:4px solid var(--danger);background:#fef2f2;padding:12px;border-radius:12px;color:#7f1d1d}.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.item input{width:auto;margin-top:4px}.item label{flex:1}.price{font-size:12px;color:var(--muted)}
+    .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;z-index:10}.bottomnav button{flex:1;border:0;background:#fff;padding:10px 4px;font-size:11px;font-weight:800;color:#374151}.bottomnav button.active{color:#059669}.print-only{display:none}
+    @media(max-width:850px){.grid,.shopgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.exercise{grid-template-columns:1fr 1fr 1fr}.tabs{display:none}.bottomnav{display:flex}.hero h1{font-size:22px}.calendar-grid{grid-template-columns:repeat(5,1fr)}}
+    @media(max-width:520px){.cards{grid-template-columns:1fr}.calendar-grid{grid-template-columns:repeat(3,1fr)}.app{padding-left:10px;padding-right:10px}.stat b{font-size:17px}}
+    @media print{.tabs,.bottomnav,.btn,.controls{display:none!important}.app{padding:0}.card,.hero{box-shadow:none;break-inside:avoid}.print-only{display:block}section{display:block!important}.hero{color:#111;background:#fff;border:1px solid #ddd}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <small>App personal basada en tu informe de musculación</small>
+      <h1>Plan de Volumen Limpio · Rodolfo</h1>
+      <p>30 días de alimentación, rutina de 5 días, suplementos, lista de compra y seguimiento.</p>
+      <div class="stats">
+        <div class="stat"><b>77 kg</b><span>Peso inicial</span></div>
+        <div class="stat"><b>1,74 m</b><span>Altura</span></div>
+        <div class="stat"><b>2.900 kcal</b><span>Objetivo diario</span></div>
+        <div class="stat"><b>5 días</b><span>Entreno semanal</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <section id="inicio" class="section-active">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="controls" style="justify-content:space-between">
+              <div>
+                <h2>Hoy toca</h2>
+                <div class="muted">Selecciona el día del plan. Todo se guarda en este navegador.</div>
+              </div>
+              <div style="min-width:125px"><select id="daySelect"></select></div>
+            </div>
+            <div style="display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap">
+              <div class="day-badge" id="currentDayBig">Día 1</div>
+              <div>
+                <span class="pill dark" id="dayType">Entrenamiento</span>
+                <span class="pill blue" id="menuType">Menú T1</span>
+                <p class="muted" id="todaySummary" style="margin:8px 0 0"></p>
+              </div>
+            </div>
+            <div class="macro" id="todayMacros"></div>
+            <div style="margin-top:14px">
+              <div class="progressbar"><div id="dailyProgress"></div></div>
+              <div class="small muted" id="progressText" style="margin-top:6px"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Checklist diario</h3>
+            <div id="dailyChecks"></div>
+          </div>
+
+          <div class="card">
+            <h3>Menú del día</h3>
+            <div id="todayMeals"></div>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3>Suplementos de hoy</h3>
+            <div class="notice"><b>Creatina:</b> 5 g todos los días con desayuno o comida postentreno.</div>
+            <div style="height:10px"></div>
+            <div class="notice"><b>Whey:</b> solo cuando aparezca en el menú. En días con whey: 20–25 g según el menú.</div>
+          </div>
+          <div class="card">
+            <h3>Regla de progreso</h3>
+            <p class="muted">Pésate 3 mañanas por semana y mira el promedio. Objetivo: subir aprox. 0,2–0,4 kg/semana. Si subes mucho más, probablemente ganas grasa de más.</p>
+            <button class="btn green" onclick="showTab('progreso')">Registrar peso</button>
+          </div>
+          <div class="card">
+            <h3>Acciones rápidas</h3>
+            <div class="controls">
+              <button class="btn secondary" onclick="window.print()">Guardar como PDF</button>
+              <button class="btn secondary" onclick="exportData()">Exportar progreso</button>
+              <button class="btn danger" onclick="resetAll()">Reiniciar datos</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="alimentacion">
+      <div class="card">
+        <h2>Calendario de 30 días</h2>
+        <p class="muted">Pulsa un día para verlo en la pantalla principal. Los días marcados en verde tienen el checklist completo.</p>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+      <div class="card">
+        <h2>Todos los menús</h2>
+        <div id="allMenus"></div>
+      </div>
+    </section>
+
+    <section id="entreno">
+      <div class="card">
+        <h2>Entrenamiento de la semana</h2>
+        <div class="warning"><b>Semana 1:</b> técnica y base, 2 repeticiones en recámara. <b>Semana 2:</b> +1 repetición o +2,5% de carga. <b>Semana 3:</b> bloque duro. <b>Semana 4:</b> descarga: -40% series y -10% peso.</div>
+      </div>
+      <div id="workoutBlocks"></div>
+    </section>
+
+    <section id="suplementos">
+      <div class="card">
+        <h2>Qué comprar</h2>
+        <p class="muted">He dejado solo lo que pediste: creatina y whey. Prioridad: fórmula simple, marca seria y certificaciones tipo Informed-Sport/Informed Protein cuando estén visibles en el producto/lote.</p>
+        <div class="cards">
+          <div class="card" style="box-shadow:none;margin:0">
+            <span class="pill">Creatina recomendada</span>
+            <h3>Applied Nutrition Creatine Monohydrate 500 g</h3>
+            <p class="muted">5 g al día. Creatina monohidrato micronizada. Opción prioritaria por control externo y fórmula simple.</p>
+            <a class="btn green" target="_blank" rel="noopener" href="https://www.amazon.es/dp/B0D2DS7XHD">Abrir en Amazon</a>
+          </div>
+          <div class="card" style="box-shadow:none;margin:0">
+            <span class="pill blue">Whey recomendada</span>
+            <h3>Optimum Nutrition Gold Standard 100% Whey</h3>
+            <p class="muted">20–30 g cuando toque. Buena reputación y uso cómodo para llegar a la proteína diaria.</p>
+            <a class="btn blue" target="_blank" rel="noopener" href="https://www.amazon.es/dp/B002DYIZH6">Abrir en Amazon</a>
+          </div>
+          <div class="card" style="box-shadow:none;margin:0">
+            <span class="pill warn">Alternativa whey</span>
+            <h3>Applied Nutrition Critical Whey 2 kg</h3>
+            <p class="muted">Alternativa seria si priorizas Informed Protein y formato grande.</p>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.amazon.es/dp/B0CN71S45F">Abrir en Amazon</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Cómo tomarlos</h3>
+        <table>
+          <tr><th>Suplemento</th><th>Dosis</th><th>Momento</th><th>Regla</th></tr>
+          <tr><td>Creatina</td><td>5 g</td><td>Todos los días, con desayuno o postentreno</td><td>No hace falta fase de carga.</td></tr>
+          <tr><td>Whey</td><td>20–30 g</td><td>Cuando aparezca en el menú o tras entrenar si ese día te cuesta llegar</td><td>No sustituye comidas completas.</td></tr>
+        </table>
+      </div>
+      <div class="dangerbox"><b>Seguridad:</b> si tienes enfermedad renal, alergia a proteína de leche, medicación relevante o síntomas digestivos fuertes, consulta con un profesional sanitario antes de seguir usando suplementos.</div>
+    </section>
+
+    <section id="compra">
+      <div class="shopgrid">
+        <div class="card">
+          <h2>Mercadona</h2>
+          <p class="muted">Compra mensual base. Marca cada producto al comprarlo.</p>
+          <div id="mercadonaList"></div>
+        </div>
+        <div class="card">
+          <h2>Lidl</h2>
+          <p class="muted">Frescos, verduras, frutas y pescado según el plan.</p>
+          <div id="lidlList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progreso">
+      <div class="grid">
+        <div class="card">
+          <h2>Registro de progreso</h2>
+          <div class="cards">
+            <div class="field"><label>Fecha</label><input type="date" id="logDate"></div>
+            <div class="field"><label>Peso kg</label><input type="number" step="0.1" id="logWeight" placeholder="77.0"></div>
+            <div class="field"><label>Cintura cm</label><input type="number" step="0.1" id="logWaist" placeholder="Opcional"></div>
+          </div>
+          <div class="field"><label>Notas</label><textarea id="logNotes" rows="3" placeholder="Ej: buena energía, entreno completado, sueño... "></textarea></div>
+          <button class="btn green" onclick="saveProgressLog()">Guardar registro</button>
+        </div>
+        <div class="card">
+          <h2>Lectura automática</h2>
+          <div id="progressAdvice" class="notice"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Historial</h2>
+        <div class="scroll"><table id="progressTable"></table></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottomnav" id="bottomnav"></nav>
+
+<script>
+const tabs = [
+  ['inicio','Hoy'],['alimentacion','Comida'],['entreno','Entreno'],['suplementos','Suples'],['compra','Compra'],['progreso','Progreso']
+];
+const calendar = [
+ ['T1','Push'],['T2','Pierna A'],['T3','Pull'],['R1','Descanso'],['T4','Pierna B'],['T5','Torso y brazos'],['R2','Descanso'],
+ ['T1','Push'],['T2','Pierna A'],['T3','Pull'],['R1','Descanso'],['T4','Pierna B'],['T5','Torso y brazos'],['R2','Descanso'],
+ ['T1','Push'],['T2','Pierna A'],['T3','Pull'],['R1','Descanso'],['T4','Pierna B'],['T5','Torso y brazos'],['R2','Descanso'],
+ ['T1','Push'],['T2','Pierna A'],['T3','Pull'],['R1','Descanso'],['T4','Pierna B'],['T5','Torso y brazos'],['R2','Descanso'],
+ ['T1','Push'],['T2','Pierna A']
+];
+const menus = {
+ T1:{kcal:2844,prot:181,hc:397,grasa:62, meals:[
+  ['07:30 Desayuno','Avena 80 g + leche semidesnatada 250 ml + whey 20 g + plátano 120 g + crema de cacahuete 10 g','Gachas con whey mezclada al final y plátano en rodajas','672,7 kcal · 41,3P · 96,2HC · 16,1G'],
+  ['11:00 Media mañana','Pan integral 80 g + pavo 80 g + tomate 100 g + AOVE 8 g + naranja 180 g','Bocadillo de pavo, tomate y aceite + naranja','459,4 kcal · 27,3P · 65,9HC · 12,4G'],
+  ['14:30 Comida','Arroz 100 g en crudo + pollo 150 g + verdura 200 g + AOVE 12 g','Arroz con pollo salteado y verdura','703 kcal · 45,5P · 89HC · 15,8G'],
+  ['17:30 Merienda','Skyr 200 g + copos de maíz 60 g + miel 12 g','Bol frío','384,5 kcal · 26,2P · 68,3HC · 0,8G'],
+  ['21:30 Cena','Pasta 90 g + ternera magra 130 g + tomate 150 g + cebolla 80 g + AOVE 8 g','Pasta con salsa rápida de carne, tomate y cebolla','624,1 kcal · 40,3P · 77,8HC · 16,7G']
+ ]},
+ T2:{kcal:2852,prot:179,hc:350,grasa:81, meals:[
+  ['07:30 Desayuno','Huevo 100 g + pan integral 90 g + aguacate 40 g + zumo de naranja 200 ml','Tostadas con huevo y aguacate + zumo','522 kcal · 22,9P · 69,6HC · 18,9G'],
+  ['11:00 Media mañana','Yogur griego 0% 250 g + granola 40 g + nueces 10 g + kiwi 150 g','Bol de yogur, granola y fruta','484,4 kcal · 32,2P · 58,5HC · 13,7G'],
+  ['14:30 Comida','Patata 350 g + salmón 150 g + brócoli 200 g + AOVE 8 g','Patata asada, salmón plancha y brócoli','721,5 kcal · 42,6P · 72,7HC · 28,7G'],
+  ['17:30 Merienda','Tortillas de trigo 80 g + atún 100 g + tomate 100 g','Wrap de atún y tomate','390 kcal · 33,3P · 43,9HC · 7,6G'],
+  ['21:30 Cena','Arroz basmati 90 g + pollo 160 g + verdura 200 g + AOVE 8 g + manzana 180 g','Basmati con pollo y verdura + manzana','733,8 kcal · 47,7P · 105,4HC · 12,4G']
+ ]},
+ T3:{kcal:2885,prot:195,hc:416,grasa:55, meals:[
+  ['07:30 Desayuno','Avena 70 g + leche 300 ml + whey 25 g + frutos rojos 100 g + miel 10 g','Gachas con whey y frutos rojos','591,7 kcal · 42,5P · 83HC · 11,6G'],
+  ['11:00 Media mañana','Bagel 100 g + pavo 90 g + queso light 20 g + tomate 80 g','Bagel de pavo y queso','435,8 kcal · 36,7P · 58,5HC · 6,9G'],
+  ['14:30 Comida','Pasta 100 g + atún 120 g + tomate 150 g + verdura 150 g + AOVE 12 g','Pasta con atún y sofrito rápido','676,7 kcal · 47,6P · 85,3HC · 16,2G'],
+  ['17:30 Merienda','Queso batido 0% 250 g + plátano 120 g + copos de maíz 50 g','Bol frío','404,3 kcal · 24,8P · 79,6HC · 1,2G'],
+  ['21:30 Cena','Arroz 95 g + ternera magra 140 g + brócoli 200 g + AOVE 10 g + naranja 180 g','Arroz con ternera y brócoli + naranja','776,4 kcal · 43,3P · 109,5HC · 18,6G']
+ ]},
+ T4:{kcal:2902,prot:183,hc:408,grasa:64, meals:[
+  ['07:30 Desayuno','Huevo 100 g + pan integral 100 g + crema de cacahuete 15 g + plátano 120 g','Tostadas, huevo y plátano','588 kcal · 26,7P · 80,7HC · 20,9G'],
+  ['11:00 Media mañana','Skyr 250 g + granola 50 g + frutos rojos 100 g','Bol frío','432,5 kcal · 33,5P · 54HC · 9G'],
+  ['14:30 Comida','Arroz basmati 100 g + pollo 160 g + brócoli 200 g + AOVE 10 g','Basmati con pollo y brócoli','692 kcal · 49,5P · 91,2HC · 13,9G'],
+  ['17:30 Merienda','Tortitas de arroz 40 g + mermelada 25 g + whey 20 g + manzana 180 g','Merienda rápida preentreno','389,3 kcal · 19,8P · 74,6HC · 2,2G'],
+  ['21:30 Cena','Patata 400 g + merluza 200 g + verdura 200 g + AOVE 12 g + pan integral 60 g','Patata, merluza y verduras','800 kcal · 53,4P · 107,4HC · 17,5G']
+ ]},
+ T5:{kcal:2898,prot:190,hc:379,grasa:73, meals:[
+  ['07:30 Desayuno','Avena 80 g + queso fresco batido 250 g + plátano 120 g + miel 10 g','Bol denso de avena y queso batido','555,9 kcal · 34,9P · 98,9HC · 6,4G'],
+  ['11:00 Media mañana','Pan de centeno 100 g + jamón serrano 40 g + tomate 100 g + AOVE 8 g','Tostadas de centeno con jamón y tomate','445,4 kcal · 21,8P · 52,3HC · 16,7G'],
+  ['14:30 Comida','Lenteja cocida 250 g + arroz 70 g + pollo 130 g + verdura 200 g + AOVE 10 g','Guiso rápido de lentejas con arroz y pollo','845 kcal · 61,3P · 115,3HC · 14,4G'],
+  ['17:30 Merienda','Yogur griego 0% 250 g + kiwi 150 g + almendras 15 g','Bol frío','325,9 kcal · 29,8P · 34,8HC · 8,2G'],
+  ['21:30 Cena','Pasta 90 g + salmón 130 g + brócoli 200 g + AOVE 8 g','Pasta con salmón y brócoli','725,4 kcal · 42,4P · 78HC · 27,5G']
+ ]},
+ R1:{kcal:2935,prot:194,hc:414,grasa:68, meals:[
+  ['07:30 Desayuno','Avena 70 g + leche 250 ml + whey 15 g + manzana 180 g + almendras 10 g','Gachas con manzana troceada','600,1 kcal · 34,5P · 87HC · 15,1G'],
+  ['11:00 Media mañana','Queso batido 0% 250 g + frutos rojos 100 g + granola 40 g','Bol frío','342,5 kcal · 25P · 47,6HC · 7,4G'],
+  ['14:30 Comida','Garbanzo cocido 220 g + atún 90 g + tomate 150 g + pan integral 70 g + AOVE 10 g','Ensalada tibia de garbanzo y atún','757,2 kcal · 50,6P · 100,4HC · 19,4G'],
+  ['17:30 Merienda','Pan integral 60 g + pavo 70 g + kiwi 150 g + plátano 100 g','Bocadillo + fruta','404,7 kcal · 23,5P · 76,3HC · 4,2G'],
+  ['21:30 Cena','Batata 320 g + merluza 180 g + brócoli 200 g + 2 huevos + AOVE 8 g + pan integral 50 g','Batata asada con merluza y huevos','830,8 kcal · 60,2P · 102,8HC · 22,2G']
+ ]},
+ R2:{kcal:2929,prot:187,hc:375,grasa:80, meals:[
+  ['07:30 Desayuno','3 huevos 150 g + pan de centeno 90 g + aguacate 50 g + naranja 180 g','Tostadas con huevo y aguacate + naranja','612,2 kcal · 29,2P · 70,6HC · 24,8G'],
+  ['11:00 Media mañana','Skyr 250 g + plátano 120 g + miel 10 g + nueces 10 g + granola 30 g','Bol frío','495,1 kcal · 33,4P · 66,4HC · 12,2G'],
+  ['14:30 Comida','Arroz basmati 100 g + ternera magra 150 g + verdura 200 g + AOVE 10 g','Basmati con ternera','723,5 kcal · 42,6P · 88HC · 19,2G'],
+  ['17:30 Merienda','Queso fresco batido 250 g + frutos rojos 100 g + chocolate 85% 10 g + pan integral 60 g','Merienda fría','367,5 kcal · 27,2P · 53,3HC · 8,3G'],
+  ['21:30 Cena','Patata 320 g + pollo 160 g + brócoli 200 g + AOVE 10 g + pan integral 60 g','Pollo con patata y brócoli','730,4 kcal · 54,2P · 97HC · 15,6G']
+ ]}
+};
+const workouts = {
+ 'Push':[
+  ['Press banca plano','4','6–8','3-1-1-0','70–77,5%','2–3 min'],['Press inclinado mancuernas','3','8–10','2-1-1-0','67–72%','90–120 s'],['Press pecho máquina','3','10–12','2-0-1-0','65–70%','90 s'],['Press militar sentado','3','8–10','2-1-1-0','67–72%','90–120 s'],['Elevaciones laterales','3','12–15','2-1-1-1','60–65%','60–75 s'],['Jalón tríceps polea','3','12–15','2-1-1-1','60–65%','60–75 s']
+ ],
+ 'Pierna A':[
+  ['Sentadilla trasera','4','6–8','3-1-1-0','70–77,5%','2–3 min'],['Prensa','3','10–12','2-1-1-0','70–75%','2 min'],['Zancada búlgara','3','8–10/pierna','2-1-1-0','65–70%','90 s'],['Extensión cuádriceps','3','12–15','2-1-1-1','60–65%','60–75 s'],['Gemelo de pie','4','10–12','2-1-1-1','65–70%','60–75 s'],['Crunch en polea','3','12–15','controlado','—','60 s']
+ ],
+ 'Pull':[
+  ['Remo con barra','4','6–8','2-1-1-0','70–77,5%','2–3 min'],['Jalón al pecho neutro','4','8–10','2-1-1-0','67–72%','90–120 s'],['Remo pecho apoyado','3','10–12','2-1-1-0','65–70%','90 s'],['Face pull','3','12–15','2-1-1-1','60–65%','60–75 s'],['Curl EZ','3','10–12','2-1-1-0','65–70%','60–75 s'],['Curl inclinado','2','12–15','2-1-1-1','60–65%','60 s']
+ ],
+ 'Pierna B':[
+  ['Peso muerto rumano','4','6–8','3-1-1-0','70–77,5%','2–3 min'],['Hip thrust','4','8–10','2-1-1-0','70–75%','2 min'],['Curl femoral tumbado','3','10–12','2-1-1-1','65–70%','90 s'],['Hack squat o sentadilla frontal ligera','3','10–12','3-1-1-0','65–70%','90–120 s'],['Gemelo sentado','4','12–15','2-1-1-1','60–65%','60–75 s'],['Plancha','3','30–45 s','controlado','—','60 s']
+ ],
+ 'Torso y brazos':[
+  ['Press inclinado','3','8–10','2-1-1-0','67–72%','90–120 s'],['Dominadas asistidas/lastradas','3','6–8','controlado','70–77,5% eq.','2 min'],['Aperturas o crossover','3','12–15','2-1-1-1','60–65%','60–75 s'],['Remo en cable neutro','3','10–12','2-1-1-0','65–70%','90 s'],['Elevaciones laterales','4','12–20','2-1-1-1','55–65%','60 s'],['Extensión tríceps sobre cabeza','3','10–12','2-1-1-0','65–70%','60–75 s'],['Curl martillo','3','10–12','2-1-1-0','65–70%','60–75 s']
+ ],
+ 'Descanso':[]
+};
+const mercadona = [
+ ['Avena','1,28 kg · compra 3 paquetes de 500 g'],['Leche semidesnatada','3,45 L · compra 4 litros'],['Whey','340 g de consumo real · compra bote 900 g'],['Pan integral','2,69 kg'],['Pan de centeno','760 g'],['Bagels','4 unidades'],['Pavo fiambre','1,04 kg'],['Jamón serrano','160 g'],['Huevos','30–36 unidades'],['Queso light','80 g'],['Queso batido 0%','2 kg'],['Queso fresco batido','2 kg'],['Skyr','3 kg'],['Yogur griego 0%','2,25 kg'],['Arroz blanco','1,16 kg'],['Arroz basmati','1,25 kg'],['Pasta','1,21 kg'],['Garbanzo cocido','880 g escurridos'],['Lenteja cocida','1 kg'],['Tortillas de trigo','400 g'],['Tortitas de arroz','160 g'],['Pollo pechuga','3,35 kg · compra 4 kg'],['Ternera magra','1,81 kg · compra 2 kg'],['Atún al natural','1,34 kg escurridos'],['Copos de maíz','500 g'],['Granola','680 g'],['Miel','180 g'],['Mermelada','100 g'],['Crema de cacahuete','110 g'],['AOVE','652 g'],['Almendras','100 g'],['Nueces','90 g'],['Chocolate 85%','40 g'],['Zumo de naranja','1 L']
+];
+const lidl = [
+ ['Plátano','2,92 kg · compra 3 kg'],['Tomate','3,67 kg · compra 4 kg'],['Cebolla','400 g'],['Brócoli','5 kg'],['Verdura mixta','5 kg'],['Patata','4,63 kg · compra 5 kg'],['Batata','1,28 kg'],['Aguacate','400 g'],['Manzana','2,34 kg'],['Naranja','2,34 kg'],['Kiwi','1,95 kg'],['Frutos rojos','1,60 kg'],['Salmón','1,27 kg · compra 2 kg si congelas'],['Merluza','1,52 kg · compra 2 kg si congelas']
+];
+let currentDay = Number(localStorage.getItem('currentDay')||1);
+function key(k){return 'rodolfoMuscleApp_'+k}
+function getChecks(day){return JSON.parse(localStorage.getItem(key('checks_'+day))||'{}')}
+function setChecks(day,obj){localStorage.setItem(key('checks_'+day),JSON.stringify(obj))}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('section-active'));document.getElementById(id).classList.add('section-active');document.querySelectorAll('.tab,.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+function renderTabs(){const t=document.getElementById('tabs'), b=document.getElementById('bottomnav');t.innerHTML='';b.innerHTML='';tabs.forEach(([id,name])=>{let x=document.createElement('button');x.className='tab'+(id==='inicio'?' active':'');x.dataset.tab=id;x.textContent=name;x.onclick=()=>showTab(id);t.appendChild(x);let y=document.createElement('button');y.dataset.tab=id;y.className=id==='inicio'?'active':'';y.textContent=name;y.onclick=()=>showTab(id);b.appendChild(y)})}
+function renderDaySelect(){const s=document.getElementById('daySelect');s.innerHTML='';calendar.forEach((d,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=`Día ${i+1} · ${d[0]} · ${d[1]}`;s.appendChild(o)});s.value=currentDay;s.onchange=()=>{currentDay=Number(s.value);localStorage.setItem('currentDay',currentDay);renderToday();renderCalendar()}}
+function renderToday(){const [menuName,workoutName]=calendar[currentDay-1];const m=menus[menuName];document.getElementById('currentDayBig').textContent='Día '+currentDay;document.getElementById('dayType').textContent=workoutName==='Descanso'?'Descanso':'Entrenamiento';document.getElementById('dayType').className='pill '+(workoutName==='Descanso'?'warn':'dark');document.getElementById('menuType').textContent='Menú '+menuName;document.getElementById('todaySummary').textContent=workoutName==='Descanso'?'Descanso activo: caminar suave, movilidad y cumplir comidas.':`Entreno: ${workoutName}. Cumple las comidas y registra cargas.`;document.getElementById('todayMacros').innerHTML=`<span>${m.kcal} kcal</span><span>${m.prot} g proteína</span><span>${m.hc} g hidratos</span><span>${m.grasa} g grasa</span>`;
+ document.getElementById('todayMeals').innerHTML=m.meals.map((x,i)=>`<div class="meal"><div class="meal-top"><div><h4>${x[0]}</h4><b>${x[1]}</b><p class="muted">${x[2]}</p></div><span class="pill blue">${i+1}</span></div><div class="macro"><span>${x[3]}</span></div></div>`).join('');
+ const base=['Creatina 5 g tomada','Desayuno completado','Media mañana completada','Comida completada','Merienda completada','Cena completada','2–3 L de agua','Dormir objetivo 7 h']; if(workoutName!=='Descanso') base.push('Entrenamiento completado'); else base.push('Caminata/movilidad 20–30 min');
+ const chk=getChecks(currentDay);document.getElementById('dailyChecks').innerHTML=base.map((txt,i)=>`<div class="checkrow"><input type="checkbox" id="c${i}" ${chk[i]?'checked':''} onchange="toggleCheck(${i},this.checked)"><label for="c${i}"><b>${txt}</b></label></div>`).join('');renderProgressBar(base.length,chk)}
+function toggleCheck(i,val){const chk=getChecks(currentDay);chk[i]=val;setChecks(currentDay,chk);renderToday();renderCalendar()}
+function renderProgressBar(total,chk){let done=Object.values(chk).filter(Boolean).length;let pct=Math.round(done/total*100);document.getElementById('dailyProgress').style.width=pct+'%';document.getElementById('progressText').textContent=`${done}/${total} completado · ${pct}%`}
+function renderCalendar(){const grid=document.getElementById('calendarGrid');grid.innerHTML='';calendar.forEach((d,i)=>{const total=d[1]==='Descanso'?9:9;const done=Object.values(getChecks(i+1)).filter(Boolean).length>=total;const div=document.createElement('div');div.className='daycard '+(done?'done':'');div.innerHTML=`<div class="n">Día ${i+1}</div><div class="m">${d[0]} · ${d[1]}</div>`;div.onclick=()=>{currentDay=i+1;localStorage.setItem('currentDay',currentDay);document.getElementById('daySelect').value=currentDay;renderToday();showTab('inicio')};grid.appendChild(div)})}
+function renderAllMenus(){document.getElementById('allMenus').innerHTML=Object.entries(menus).map(([name,m])=>`<div class="card" style="box-shadow:none"><h3>Menú ${name}</h3><div class="macro"><span>${m.kcal} kcal</span><span>${m.prot}P</span><span>${m.hc}HC</span><span>${m.grasa}G</span></div>${m.meals.map(x=>`<div class="meal"><h4>${x[0]}</h4><b>${x[1]}</b><p class="muted">${x[2]} · ${x[3]}</p></div>`).join('')}</div>`).join('')}
+function renderWorkouts(){document.getElementById('workoutBlocks').innerHTML=Object.entries(workouts).map(([name,ex])=>`<div class="card"><h2>${name}</h2>${ex.length?ex.map(e=>`<div class="exercise"><b>${e[0]}</b><span>Series: ${e[1]}</span><span>Reps: ${e[2]}</span><span>Tempo: ${e[3]}</span><span>Carga: ${e[4]}</span><span>Descanso: ${e[5]}</span></div>`).join(''):'<p class="muted">Descanso: caminar suave 20–30 min, movilidad, sueño y cumplir alimentación.</p>'}</div>`).join('')}
+function renderShop(){function block(arr,store){return arr.map((x,i)=>{let id=store+'_'+i;let checked=localStorage.getItem(key('shop_'+id))==='1';return `<div class="item"><input type="checkbox" id="${id}" ${checked?'checked':''} onchange="localStorage.setItem('${key('shop_')}${id}',this.checked?'1':'0')"><label for="${id}"><b>${x[0]}</b><div class="price">${x[1]}</div></label></div>`}).join('')}document.getElementById('mercadonaList').innerHTML=block(mercadona,'m');document.getElementById('lidlList').innerHTML=block(lidl,'l')}
+function todayISO(){return new Date().toISOString().slice(0,10)}
+function saveProgressLog(){const date=document.getElementById('logDate').value||todayISO();const weight=document.getElementById('logWeight').value;const waist=document.getElementById('logWaist').value;const notes=document.getElementById('logNotes').value.trim();if(!weight){alert('Escribe el peso para guardar el registro.');return}let logs=JSON.parse(localStorage.getItem(key('logs'))||'[]');logs.push({date,weight:Number(weight),waist:waist?Number(waist):'',notes});logs.sort((a,b)=>a.date.localeCompare(b.date));localStorage.setItem(key('logs'),JSON.stringify(logs));document.getElementById('logWeight').value='';document.getElementById('logWaist').value='';document.getElementById('logNotes').value='';renderProgress()}
+function renderProgress(){document.getElementById('logDate').value=document.getElementById('logDate').value||todayISO();let logs=JSON.parse(localStorage.getItem(key('logs'))||'[]');let rows='<tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Notas</th></tr>'+logs.map((l,i)=>`<tr><td>${l.date}</td><td>${l.weight} kg</td><td>${l.waist?l.waist+' cm':'—'}</td><td>${l.notes||'—'} <button class="btn secondary" style="padding:5px 8px;margin-left:6px" onclick="deleteLog(${i})">Borrar</button></td></tr>`).join('');document.getElementById('progressTable').innerHTML=rows;if(logs.length<2){document.getElementById('progressAdvice').innerHTML='<b>Empieza hoy.</b><br>Registra el peso al menos 3 mañanas por semana. Con 2 o más registros te daré una lectura automática.';return}let first=logs[0].weight,last=logs[logs.length-1].weight;let diff=(last-first).toFixed(1);let advice='';if(diff<0) advice='Has bajado peso. Para volumen, revisa adherencia a comidas y evita saltarte hidratos.';else if(diff<0.8) advice='Subida controlada o lenta. Correcto para volumen limpio si las cargas suben.';else if(diff<=2.0) advice='Ritmo bueno para 30 días, vigila cintura y rendimiento.';else advice='Subida rápida. Puede haber grasa/agua de más; mantén plan pero vigila cintura.';document.getElementById('progressAdvice').innerHTML=`<b>Cambio desde el primer registro:</b> ${diff} kg.<br>${advice}`}
+function deleteLog(i){let logs=JSON.parse(localStorage.getItem(key('logs'))||'[]');logs.splice(i,1);localStorage.setItem(key('logs'),JSON.stringify(logs));renderProgress()}
+function exportData(){const data={currentDay,logs:JSON.parse(localStorage.getItem(key('logs'))||'[]'),checks:{}};for(let i=1;i<=30;i++) data.checks[i]=getChecks(i);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progreso_plan_musculacion_rodolfo.json';a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(confirm('¿Seguro que quieres borrar checklist, compra y progreso?')){Object.keys(localStorage).filter(k=>k.startsWith('rodolfoMuscleApp_')).forEach(k=>localStorage.removeItem(k));currentDay=1;renderAll()}}
+function renderAll(){renderTabs();renderDaySelect();renderToday();renderCalendar();renderAllMenus();renderWorkouts();renderShop();renderProgress()}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+renderAll();
+</script>
+</body>
+</html>
